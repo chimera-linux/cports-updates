@@ -331,3 +331,5 @@ gen_table("Other updates", misc_upds)
 gen_table("Errors", err_upds)
 
 outfile.write("</div>\n</body>\n</html>\n")
+
+outfile.close()
