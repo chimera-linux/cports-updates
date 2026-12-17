@@ -12,6 +12,7 @@ sym_copy = "📋"
 
 if "GITHUB_TOKEN" not in os.environ:
     print("need a github token")
+    sys.exit(1)
 
 # thanks wezm for reference in https://codeberg.org/wezm/cports-updates/src/branch/main/src/github.rs
 pr_body = r"""pageInfo {
