@@ -5,10 +5,6 @@ import pathlib
 import subprocess
 import sys
 
-sym_pakige = "📦"
-sym_pr_open = "🟢"
-sym_pr_draft = "🟡"
-sym_copy = "📋"
 
 if "GITHUB_TOKEN" not in os.environ:
     print("need a github token")
@@ -188,30 +184,27 @@ outfile.write("""<!DOCTYPE html>
     padding-right: 4px;
     content: "→";
   }
-""")
-outfile.write(f"""
-  .icon_pakige::before {{
+  .icon_pakige::before {
     margin-left: 2px;
     margin-right: 2px;
-    content: "{sym_pakige}";
-  }}
-  .icon_pr_open::before {{
+    content: "📦";
+  }
+  .icon_pr_open::before {
     margin-left: 2px;
     margin-right: 2px;
-    content: "{sym_pr_open}";
-  }}
-  .icon_pr_draft::before {{
+    content: "🟢";
+  }
+  .icon_pr_draft::before {
     margin-left: 2px;
     margin-right: 2px;
-    content: "{sym_pr_draft}";
-  }}
-  .icon_copy::before {{
+    content: "🟡";
+  }
+  .icon_copy::before {
     margin-left: 2px;
     margin-right: 2px;
-    content: "{sym_copy}";
-  }}
-""")
-outfile.write("""</style>
+    content: "📋";
+  }
+</style>
 </head>
 <body>
 <div id="container">\n""")
