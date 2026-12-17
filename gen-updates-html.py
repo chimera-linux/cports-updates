@@ -5,7 +5,6 @@ import pathlib
 import subprocess
 import sys
 
-
 if "GITHUB_TOKEN" not in os.environ:
     print("need a github token")
     sys.exit(1)
@@ -29,7 +28,7 @@ nodes {
   }
 }"""
 
-order_by=r"{field: CREATED_AT, direction: DESC}"
+order_by = r"{field: CREATED_AT, direction: DESC}"
 
 query_after = f"""query=query($owner:String!, $name:String!, $after:String) {{
   repository(owner: $owner, name: $name) {{
@@ -47,6 +46,7 @@ query_no_after = f"""query=query($owner:String!, $name:String!) {{
   }}
 }}"""
 
+
 def fetch_prs():
     batchn = 1
     cursor = None
@@ -61,7 +61,17 @@ def fetch_prs():
         else:
             query = query_no_after
         print(f"fetching PR commits batch {batchn}...")
-        cmd = ["gh", "api", "graphql", "-f", query, "-F", "owner=chimera-linux", "-F", "name=cports"]
+        cmd = [
+            "gh",
+            "api",
+            "graphql",
+            "-f",
+            query,
+            "-F",
+            "owner=chimera-linux",
+            "-F",
+            "name=cports",
+        ]
         if cursor:
             cmd += ["-F", f"after={cursor}"]
         subp = subprocess.run(cmd, capture_output=True, check=False)
@@ -103,6 +113,7 @@ def fetch_prs():
             pra.append(pr)
 
     return prmap
+
 
 vers = pathlib.Path(sys.argv[1]).read_text()
 verlist = json.loads(vers)
@@ -215,6 +226,7 @@ outfile.write("<h1>cports updates</h1>\n")
 outfile.write(f"<p>Generated on {datetime.datetime.now().strftime('%c')}.</p>\n")
 outfile.write(f"<h2>{len(filtvers)} updates available</h2>\n")
 
+
 def gen_table(title, vers):
     if not vers:
         return
@@ -226,12 +238,16 @@ def gen_table(title, vers):
         vtitle = title
 
     outfile.write("<table>\n")
-    outfile.write(f"<tr><th class=\"firstcol\">Package</th><th>{vtitle}</th><th class=\"lastcol\">Links</th></tr>\n")
+    outfile.write(
+        f'<tr><th class="firstcol">Package</th><th>{vtitle}</th><th class="lastcol">Links</th></tr>\n'
+    )
 
     for pn, pv, nvs, errs in vers:
         pnl = pn.split("/")
         outfile.write("<tr>\n")
-        outfile.write(f"  <td class=\"firstcol\"><a href=\"https://github.com/chimera-linux/cports/blob/master/{pn}/template.py\">{pn}</a></td>\n")
+        outfile.write(
+            f'  <td class="firstcol"><a href="https://github.com/chimera-linux/cports/blob/master/{pn}/template.py">{pn}</a></td>\n'
+        )
         outfile.write("  <td>\n")
         if errs:
             outfile.write("    <ul>\n")
@@ -240,19 +256,28 @@ def gen_table(title, vers):
             outfile.write("    </ul>\n")
         elif len(nvs) > 1:
             outfile.write("    <details>\n")
-            outfile.write(f"        <summary><span>{pv}</span><span class=\"version\">{nvs[-1]}</span></summary>\n")
+            outfile.write(
+                f'        <summary><span>{pv}</span><span class="version">{nvs[-1]}</span></summary>\n'
+            )
             outfile.write(f"        {', '.join(nvs)}\n")
             outfile.write("    </details>\n")
         else:
-            outfile.write(f"    <span>{pv}</span><span class=\"version\">{nvs[-1]}</span>\n")
+            outfile.write(
+                f'    <span>{pv}</span><span class="version">{nvs[-1]}</span>\n'
+            )
         outfile.write("  </td>\n")
-        outfile.write("  <td class=\"lastcol\">\n")
-        outfile.write(f"    <span class=\"link\"><a href=\"https://pkgs.chimera-linux.org/package/current/{pnl[0]}/x86_64/{pnl[1]}\"><span class=\"icon_pakige\"></span></a></span>\n")
+        outfile.write('  <td class="lastcol">\n')
+        outfile.write(
+            f'    <span class="link"><a href="https://pkgs.chimera-linux.org/package/current/{pnl[0]}/x86_64/{pnl[1]}"><span class="icon_pakige"></span></a></span>\n'
+        )
         for prnum, prname, prurl, prdraft, prpkgs in pr_map.get(pn, []):
-            outfile.write(f"    <span class=\"link\"><a href=\"{prurl}\"><span class=\"icon_pr_{'draft' if prdraft else 'open'}\">{prname}{' [draft]' if prdraft else ''}</span></a></span>\n")
+            outfile.write(
+                f"    <span class=\"link\"><a href=\"{prurl}\"><span class=\"icon_pr_{'draft' if prdraft else 'open'}\">{prname}{' [draft]' if prdraft else ''}</span></a></span>\n"
+            )
         outfile.write("  </td>\n")
 
     outfile.write("</table>\n")
+
 
 # filter the packages into update categories
 

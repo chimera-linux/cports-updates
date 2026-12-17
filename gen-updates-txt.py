@@ -9,6 +9,7 @@ namelen = 0
 for v in verlist:
     namelen = max(namelen, len(v[0]))
 
+
 def _print_upd(pn, pv, nv):
     # align name
     s = f"{pn}: "
@@ -17,6 +18,7 @@ def _print_upd(pn, pv, nv):
     vs = f"{pv} -> {nv}"
     s += vs
     print(s)
+
 
 for pn, pv, nvs, err in verlist:
     if err:
