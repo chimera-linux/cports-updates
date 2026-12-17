@@ -280,7 +280,7 @@ for ver in filtvers:
     cv = ver[1].split(".")
     nv = ver[2][-1].split(".")
     # if one is not semver-like, place in misc updates
-    if len(cv) != 3 or len(nv) != 3:
+    if len(cv) < 2 or len(nv) < 2:
         misc_upds.append(ver)
         continue
     # all numbers must be integers
