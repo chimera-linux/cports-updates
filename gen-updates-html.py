@@ -98,7 +98,7 @@ def fetch_prs():
         if not pinfo["hasNextPage"]:
             break
         cursor = pinfo["endCursor"]
-        batch += 1
+        batchn += 1
 
     # build a per-package map
     prmap = {}
@@ -251,8 +251,8 @@ def gen_table(title, vers):
         outfile.write("  <td>\n")
         if errs:
             outfile.write("    <ul>\n")
-            for url, errs in errs:
-                outfile.write(f"      <li>{url} {errs}</li>\n")
+            for url, errv in errs:
+                outfile.write(f"      <li>{url} {errv}</li>\n")
             outfile.write("    </ul>\n")
         elif len(nvs) > 1:
             outfile.write("    <details>\n")
@@ -272,7 +272,7 @@ def gen_table(title, vers):
         )
         for prnum, prname, prurl, prdraft, prpkgs in pr_map.get(pn, []):
             outfile.write(
-                f"    <span class=\"link\"><a href=\"{prurl}\"><span class=\"icon_pr_{'draft' if prdraft else 'open'}\">{prname}{' [draft]' if prdraft else ''}</span></a></span>\n"
+                f'    <span class="link"><a href="{prurl}"><span class="icon_pr_{"draft" if prdraft else "open"}">{prname}{" [draft]" if prdraft else ""}</span></a></span>\n'
             )
         outfile.write("  </td>\n")
 

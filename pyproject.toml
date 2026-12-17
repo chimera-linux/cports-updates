@@ -1,0 +1,9 @@
+[tool.ruff.lint]
+ignore = [
+    # open without context manager; intended here
+    'SIM115',
+    # datetime without tz
+    'DTZ005',
+    # file.write in a loop
+    'FURB122',
+]
