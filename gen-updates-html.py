@@ -78,7 +78,7 @@ def fetch_prs():
         # build the PR list
         for node in nodes:
             prnum = node["number"]
-            prtitle = node["title"]
+            prtitle = node["title"].strip()
             prurl = node["url"]
             prdraft = node["isDraft"]
             pkgs = set()
