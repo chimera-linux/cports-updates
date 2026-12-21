@@ -180,6 +180,9 @@ outfile.write("""<!DOCTYPE html>
     width: 30%;
     border-right: 0px;
   }
+  .verlist {
+    display: flex;
+  }
   tr:nth-child(odd) {
     background-color: #eaeaea;
   }
@@ -220,6 +223,10 @@ outfile.write("""<!DOCTYPE html>
     margin-right: 2px;
     content: "📋";
   }
+  .copybutton {
+    margin-left: auto;
+    margin-right: 0;
+  }
 </style>
 </head>
 <body>
@@ -251,9 +258,9 @@ def gen_table(title, vers):
         pnl = pn.split("/")
         outfile.write("<tr>\n")
         outfile.write(
-            f'  <td class="firstcol"><a href="https://github.com/chimera-linux/cports/blob/master/{pn}/template.py">{pn}</a></td>\n'
+            f'  <td class="firstcol"><a href="https://github.com/chimera-linux/cports/blob/master/{pn}/template.py" title="Go to template">{pn}</a></td>\n'
         )
-        outfile.write("  <td>\n")
+        outfile.write('  <td class="verlist">\n')
         if errs:
             outfile.write("    <ul>\n")
             for url, errv in errs:
@@ -270,14 +277,18 @@ def gen_table(title, vers):
             outfile.write(
                 f'    <span>{pv}</span><span class="version">{nvs[-1]}</span>\n'
             )
+        if not errs:
+            outfile.write(
+                f'  <button class="copybutton" onclick="navigator.clipboard.writeText(\'{nvs[-1]}\')" title="Copy the most recent version"><span class="icon_copy"></span></button>\n'
+            )
         outfile.write("  </td>\n")
         outfile.write('  <td class="lastcol">\n')
         outfile.write(
-            f'    <span class="link"><a href="https://pkgs.chimera-linux.org/package/current/{pnl[0]}/x86_64/{pnl[1]}"><span class="icon_pakige"></span></a></span>\n'
+            f'    <span class="link"><a href="https://pkgs.chimera-linux.org/package/current/{pnl[0]}/x86_64/{pnl[1]}" title="View package information"><span class="icon_pakige"></span></a></span>\n'
         )
         for prnum, prname, prurl, prdraft, prpkgs in pr_map.get(pn, []):
             outfile.write(
-                f'    <span class="link"><a href="{prurl}"><span class="icon_pr_{"draft" if prdraft else "open"}">{prname}{" [draft]" if prdraft else ""}</span></a></span>\n'
+                f'    <span class="link"><a href="{prurl}"><span class="icon_pr_{"draft" if prdraft else "open"}" title="View pull request">{prname}{" [draft]" if prdraft else ""}</span></a></span>\n'
             )
         outfile.write("  </td>\n")
 
