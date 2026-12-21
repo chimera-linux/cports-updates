@@ -165,9 +165,16 @@ outfile.write("""<!DOCTYPE html>
     border: 0px;
     border-collapse: collapse;
   }
-  th, td {
+  th {
+    position: sticky;
+    top: 0px;
+    background-color: #eaeaea;
+  }
+  td {
     border: 1px solid #eaeaea;
     border-collapse: collapse;
+  }
+  th, td {
     padding: 4px;
     padding-left: 8px;
     padding-right: 8px;
