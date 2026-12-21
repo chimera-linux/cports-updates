@@ -6,8 +6,10 @@ import subprocess
 import sys
 
 if "GITHUB_TOKEN" not in os.environ:
-    print("need a github token")
-    sys.exit(1)
+    print("skipping pull requests")
+    no_github = True
+else:
+    no_github = False
 
 # thanks wezm for reference in https://codeberg.org/wezm/cports-updates/src/branch/main/src/github.rs
 pr_body = r"""pageInfo {
@@ -48,6 +50,9 @@ query_no_after = f"""query=query($owner:String!, $name:String!) {{
 
 
 def fetch_prs():
+    if no_github:
+        return {}
+
     batchn = 1
     cursor = None
     fetch_fresh = True
