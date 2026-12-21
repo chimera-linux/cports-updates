@@ -163,6 +163,7 @@ outfile.write("""<!DOCTYPE html>
   table {
     width: 100%;
     border: 0px;
+    border-bottom: 1px solid #eaeaea;
     border-collapse: collapse;
   }
   th {
@@ -171,7 +172,7 @@ outfile.write("""<!DOCTYPE html>
     background-color: #eaeaea;
   }
   td {
-    border: 1px solid #eaeaea;
+    border: 0px;
     border-collapse: collapse;
   }
   th, td {
@@ -188,6 +189,8 @@ outfile.write("""<!DOCTYPE html>
     border-right: 0px;
   }
   .verlist {
+    border-left: 1px solid #eaeaea;
+    border-right: 1px solid #eaeaea;
     display: flex;
   }
   tr:nth-child(odd) {
