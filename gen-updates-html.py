@@ -148,7 +148,7 @@ outfile.write("""<!DOCTYPE html>
 <meta property="og:title" content="cports updates">
 <style type="text/css">
   html {
-    background: #fafafa;
+    background-color: #fafafa;
   }
   body {
     margin: 0;
@@ -157,7 +157,7 @@ outfile.write("""<!DOCTYPE html>
     line-height: 1.2;
     font-family: sans-serif;
     font-size: 12pt;
-    background: #fafafa;
+    background-color: #fafafa;
     color: #333333;
   }
   #container {
