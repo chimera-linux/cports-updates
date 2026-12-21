@@ -147,6 +147,9 @@ outfile.write("""<!DOCTYPE html>
 <title>cports updates</title>
 <meta property="og:title" content="cports updates">
 <style type="text/css">
+  html {
+    background: #fafafa;
+  }
   body {
     margin: 0;
     padding: 0;
